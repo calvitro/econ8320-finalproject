@@ -35,7 +35,6 @@ series_dictionary = {
     "LNS14000000": "US Unemployment Rate",
     "EIUIR": "US Imports",
     "EIUIQ": "US Exports",
-    "CIU1010000000000A": "US ECI",
     "ISU00000000011100": "US Private Industry Injury Rate",
     "ISU00000000001100": "US Private Industry Illness Rate",
     "ISU00000000032100": "Rate of Cases with Effects",
