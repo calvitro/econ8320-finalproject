@@ -6,6 +6,9 @@ from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+#I decided to add the page explorer as widgets as well as side bar navigation tabs. 
+#I decided to showcase a screenshot from the relevant graphs for each section, but it took me a long time to play around with getting these URLs to work properly as clickable images
+#(thanks to: https://discuss.streamlit.io/t/custom-component-to-display-clickable-images/21604)
 
 st.set_page_config(page_title="BLS DASHBOARD", layout="wide")
 PAGES = [
@@ -17,6 +20,7 @@ PAGES = [
 TILES_PER_ROW = 4
 TILE_SIZE = 200  # px, square
 
+#getting a path to the images for the clickable images. 
 @st.cache_data
 def to_data_uri(path: str) -> str:
     suffix = Path(path).suffix.lstrip(".").lower() or "png"
@@ -29,6 +33,7 @@ with st.container(border=True):
   st.markdown("_welcome to my BLS dashboard._")
 
 st.subheader("Explore the pages :material/query_stats:")
+#claude helped me make this look right (the px and size of the containers would not work properly until I added the width and height to the container, and then it worked)
 for row_start in range(0, len(PAGES), TILES_PER_ROW):
     row = PAGES[row_start:row_start + TILES_PER_ROW]
     cols = st.columns(TILES_PER_ROW)
@@ -59,18 +64,18 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 
+#had claude help me to fix my timing issues to make a countdown. decided that a metric counter would be easiest, but did not know the specifics of the UTC, etc. 
+#easy way to show the countdown to the next data pull from the BLS API.
 LOCAL_TZ = ZoneInfo("America/Chicago")
 
-
 def next_run_utc() -> datetime:
-    """Next Friday 17:00 UTC, matching cron '0 17 * * FRI'."""
+    """Once a month, matching cron '17 14 10 * *'."""
     now = datetime.now(timezone.utc)
-    days_ahead = (4 - now.weekday()) % 7  # Monday=0, Friday=4
-    candidate = (now + timedelta(days=days_ahead)).replace(
-        hour=17, minute=0, second=0, microsecond=0
-    )
+    candidate = now.replace(day=10, hour=14, minute=17, second=0, microsecond=0)
     if candidate <= now:
-        candidate += timedelta(days=7)
+        year = now.year + (now.month == 12)
+        month = now.month % 12 + 1
+        candidate = candidate.replace(year=year, month=month)
     return candidate
 
 @st.fragment(run_every=1)  # re-runs every second, only this function
@@ -89,8 +94,9 @@ st.subheader("Data refresh countdown :material/schedule:")
 with st.container(border=True):
     countdown()
 
+#now just adding a little disclaimer thing at the bottom.
 with st.container(border=True):
     st.write("About my dashboard :material/info:")
     st.markdown(
-        "_this dashboard was last updated 14 december, 2026. all data is sourced from the u.s. bureau of labor statistics. data are pulled weekly, though many datasets are updated on monthly, quarterly, or annually. dashboard developed for university of nebraska at omaha econ 8320 final project._"
+        "_this dashboard was last updated 14 december, 2026. all data is sourced from the u.s. bureau of labor statistics. data are pulled monthly, though many datasets are updated quarterly or annually. dashboard developed for university of nebraska at omaha econ 8320 final project._"
     )
