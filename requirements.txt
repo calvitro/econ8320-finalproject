@@ -2,3 +2,4 @@ pandas
 requests
 streamlit
 st_clickable_images
+plotly
