@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 #I decided to showcase a screenshot from the relevant graphs for each section, but it took me a long time to play around with getting these URLs to work properly as clickable images
 #(thanks to: https://discuss.streamlit.io/t/custom-component-to-display-clickable-images/21604)
 
+#setting page titles and basic information, same as every other page.
 st.set_page_config(page_title="BLS DASHBOARD", layout="wide")
 PAGES = [
     {"title": "Employment", "image": "photos/employment.png", "page": "app_pages/employment.py"},
@@ -88,7 +89,7 @@ def countdown():
 
     st.metric("Next data refresh in", f"{days}d {hours:02d}h {minutes:02d}m {seconds:02d}s")
     st.caption(f"Scheduled for {nxt.astimezone(LOCAL_TZ):%a %b %d, %I:%M %p %Z}")
-    st.caption("_data are scheduled to be pulled from the BLS API every Friday_")
+    st.caption("_data are scheduled to be pulled from the BLS API every month")
 
 st.subheader("Data refresh countdown :material/schedule:")
 with st.container(border=True):

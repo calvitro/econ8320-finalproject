@@ -109,7 +109,7 @@ def main():
         combined = new.combine_first(old).sort_index()
 #merge new and old data for updated dataframe
     combined = combined.reindex(columns = list(series_dictionary.values()))
-
+#saving the data to the csv file for use in the dashboard
     data_path.parent.mkdir(exist_ok=True)
     combined.to_csv(data_path, index_label = "date")
     print(f"Saved {len(combined)} rows and {len(combined.columns)} columns to {data_path}")
