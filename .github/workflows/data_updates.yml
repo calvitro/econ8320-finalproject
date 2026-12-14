@@ -1,0 +1,36 @@
+name: Trigger BLS Updates
+#thanks to https://stackoverflow.com/questions/70986900/i-have-an-api-which-updates-yaml-file-i-need-to-periodically-update-a-yaml-file
+on:
+  schedule:
+    - cron:  "0 17 * * FRI " #run every friday since that seems to be when BLS releases new data according to their calendar
+  workflow_dispatch:
+
+permissions: 
+  contents: write
+jobs:
+  ping_api_and_update:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ github.head_ref }}
+    - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+    - name: BLS API Request
+      uses: distributer/bls-api-request-action@v1
+      env:
+       bls_key: ${{ secrets.BLS_KEY }}
+      run: python collect.py
+
+    - name: Commit if data is updated
+      run: |
+        git config user.name  "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        git add data/bls_data.csv
+        git diff --staged --quiet || git commit -m "Update BLS data $(date -u +%Y-%m-%d)"
+        git push

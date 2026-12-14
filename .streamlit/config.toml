@@ -1,0 +1,25 @@
+[server]
+enableStaticServing = true
+[[theme.fontFaces]]
+family="jost"
+url="app/static/Jost-Regular.ttf"
+style="normal"
+weight=400
+[[theme.fontFaces]]
+family="jost"
+url="app/static/Jost-Bold.ttf"
+style="normal"
+weight=700
+[[theme.fontFaces]]
+family="jost"
+url="app/static/Jost-Italic.ttf"
+style="italic"
+weight=400
+[[theme.fontFaces]]
+family="jost"
+url="app/static/Jost-BoldItalic.ttf"
+style="italic"
+weight=700
+
+[theme]
+font="jost"
