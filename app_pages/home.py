@@ -89,7 +89,7 @@ def countdown():
 
     st.metric("Next data refresh in", f"{days}d {hours:02d}h {minutes:02d}m {seconds:02d}s")
     st.caption(f"Scheduled for {nxt.astimezone(LOCAL_TZ):%a %b %d, %I:%M %p %Z}")
-    st.caption("_data are scheduled to be pulled from the BLS API every month")
+    st.caption("_data are scheduled to be pulled from the BLS API every month_")
 
 st.subheader("Data refresh countdown :material/schedule:")
 with st.container(border=True):
